@@ -56,7 +56,7 @@ em{font-style:italic}
 .topo .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
 .topo nav{display:none;gap:28px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .topo nav a:hover{color:var(--rose-escuro)}
-.topo .pilula{display:none;padding:12px 22px;font-size:.7rem}
+.topo .pilula{padding:11px 16px;font-size:.62rem;letter-spacing:.1em;white-space:nowrap}
 .hero{position:relative;padding:40px 0 70px;overflow:hidden}
 .hero .wrap{display:grid;gap:44px}
 .hero .eyebrow{color:var(--rose-texto);letter-spacing:.12em;text-wrap:balance}
@@ -127,6 +127,8 @@ section{position:relative}
 .contato label{display:grid;gap:6px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#c4cddb}
 .contato input,.contato textarea{font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;background:rgba(247,243,239,.08);border:1px solid rgba(205,161,138,.4);border-radius:12px;padding:13px 15px;color:var(--offwhite)}
 .contato textarea{min-height:100px;resize:vertical}
+.contato input::placeholder,.contato textarea::placeholder{color:#8f9bad}
+.contato .aviso{margin:0;font-size:.8rem;color:#c9d1dd;line-height:1.5}.contato .aviso.ok{color:var(--rose)}
 /* ===== CELULAR: foto ao lado do título, como no desktop ===== */
 @media(max-width:859px){
 .hero .wrap{grid-template-columns:1fr 40%;grid-template-areas:"eyebrow eyebrow" "titulo pose" "sub sub" "acoes acoes";column-gap:14px;row-gap:0;align-items:center}
@@ -140,9 +142,13 @@ section{position:relative}
 .pose::after{left:6px;right:6px;top:26px;bottom:-6px}
 .pose .foto{margin-left:12px;box-shadow:0 12px 26px rgba(13,27,42,.28)}
 .cartao{display:none}
+.zap{display:none}
+.marca img{height:36px}.marca .nome b{font-size:1rem;letter-spacing:.1em}
+.so-desk{display:none}
 }
+@media(max-width:339px){.topo .marca .nome{display:none}}
 @media(min-width:860px){
-.topo nav{display:flex}.topo .pilula{display:inline-block}
+.topo nav{display:flex}.topo .pilula{padding:12px 22px;font-size:.7rem;letter-spacing:.14em}
 .hero{padding:70px 0 100px}.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
 .pose{width:min(100%,430px)}
 .faixa .wrap{grid-template-columns:repeat(4,1fr)}
@@ -263,47 +269,53 @@ section{position:relative}
 </style>
 </head>
 <body>
-<header class="topo"><div class="wrap"><a class="marca" href="#inicio" aria-label="Flávia Balbo Contabilidade"><img src="img/logo.png" alt="" width="68" height="44"><span class="nome"><b>Flávia Balbo</b><i>Contabilidade</i></span></a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></nav><a class="pilula zap-link" href="#">Entrar em contato</a></div></header>
+<header class="topo"><div class="wrap"><a class="marca" href="#inicio" aria-label="Flávia Balbo Contabilidade"><img src="img/logo.png" alt="" width="68" height="44"><span class="nome"><b>Flávia Balbo</b><i>Contabilidade</i></span></a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a></nav><a class="pilula zap-link" href="#"><span class="so-desk">Falar no </span>WhatsApp</a></div></header>
 <main>
-<section class="hero" id="inicio"><svg class="linhas" style="left:-80px;top:0;width:620px;height:100%" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 420C120 330 220 470 380 360S560 200 640 250"/><path d="M-20 460C130 380 240 500 400 410S570 250 640 300"/></svg><div class="wrap"><div><p class="eyebrow">Contabilidade&nbsp;· Perícias trabalhistas&nbsp;· Perícias contábeis</p><h1>Contabilidade e perícias com <em>precisão técnica</em> e explicações claras.</h1><p class="sub">Sou Flávia Balbo, contadora e perita contábil. Atendo empresas e profissionais na contabilidade e elaboro laudos periciais contábeis e trabalhistas.</p><div class="acoes"><a class="pilula zap-link" href="#">Entrar em contato</a><a class="pilula contorno" href="#servicos">Ver serviços</a></div></div>
+<section class="hero" id="inicio"><svg class="linhas" style="left:-80px;top:0;width:620px;height:100%" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 420C120 330 220 470 380 360S560 200 640 250"/><path d="M-20 460C130 380 240 500 400 410S570 250 640 300"/></svg><div class="wrap"><div><p class="eyebrow">Contabilidade&nbsp;· Perícias trabalhistas&nbsp;· Perícias contábeis</p><h1>Contabilidade e perícias com <em>precisão técnica</em> e explicações claras.</h1><p class="sub">Sou Flávia Balbo, contadora e perita contábil. Atendo empresas e profissionais na contabilidade e elaboro laudos periciais contábeis e trabalhistas.</p><div class="acoes"><a class="pilula zap-link" href="#">Falar no WhatsApp</a><a class="pilula contorno" href="#servicos">Ver serviços</a></div></div>
 <div class="pose"><div class="foto" role="img" aria-label="Flávia Balbo"></div><div class="cartao"><b>Flávia Balbo</b><span>Contadora e perita contábil</span></div></div></div></section>
 <div class="faixa"><div class="wrap"><div class="fx"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.2 1 2.1h5c0-.9.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg><b>Clareza</b><span>Cada número explicado</span></div><div class="fx"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M8 20V9l4-5 4 5v11M10.5 13h3M10.5 16h3"/></svg><b>Técnica</b><span>Normas do CFC e método descrito</span></div><div class="fx"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><b>Sigilo</b><span>Documentos tratados conforme a LGPD</span></div><div class="fx"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b>Prazos</b><span>Obrigações acompanhadas de perto</span></div></div></div>
 <section class="familiar"><div class="wrap"><div><h2>Quando me procurar</h2><ul><li>Dúvida se o enquadramento tributário da empresa é o mais adequado.</li>
 <li>Obrigações e prazos fiscais que exigem acompanhamento constante.</li>
 <li>Relatórios contábeis entregues sem explicação do que mostram.</li>
-<li>Processo judicial que exige cálculo ou laudo técnico fundamentado.</li></ul><a class="pilula metal zap-link" href="#">Falar pelo WhatsApp</a></div><p class="citacao">Cada entrega vem acompanhada da explicação do que os números significam para as decisões da sua empresa ou do seu processo.</p></div></section>
-<section class="servs" id="servicos"><div class="wrap"><div><h2>Como posso ajudar</h2><p class="intro">Três áreas de atuação. Selecione uma para ver o que está incluído.</p></div><div><details class="sv" open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="3.5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16h.01M12 16h.01M15.5 16h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg><span><h3>Contabilidade</h3><small>Para empresas e profissionais</small></span></summary><p>Escrituração, impostos e relatórios mensais, com orientação sobre o que fazer com os números.</p><a class="mais zap-link" href="#">Solicitar proposta</a></details>
-<details class="sv"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 6h14"/><path d="M5 6l-2.6 6.5a3 3 0 0 0 5.2 0zM19 6l-2.6 6.5a3 3 0 0 0 5.2 0z"/></svg><span><h3>Perícias trabalhistas</h3><small>Cálculos e laudos</small></span></summary><p>Horas extras, FGTS e verbas rescisórias em processos trabalhistas, com cálculos conferidos e detalhados.</p><a class="mais zap-link" href="#">Solicitar proposta</a></details>
-<details class="sv"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v2M14 3v5h5M8 9h3M8 13h2"/><circle cx="16" cy="16" r="3"/><path d="M18.2 18.2 21 21"/></svg><span><h3>Perícias contábeis</h3><small>Processos judiciais e extrajudiciais</small></span></summary><p>Análise de documentos e registros contábeis, com um laudo que mostra como se chegou a cada valor.</p><a class="mais zap-link" href="#">Solicitar proposta</a></details></div></div></section>
-<section class="sobre" id="sobre"><div class="wrap"><div class="foto" role="img" aria-label="Mesa de trabalho com notebook, planilhas, calculadora e caderno com a marca Flávia Balbo"></div><div><h2>Sobre a Flávia</h2><p>Contadora e perita contábil, com registro no CRC/SP <span class="falta">[nº]</span> e <span class="falta">[X anos]</span> de atuação. Atendo <span class="falta">[empresas, profissionais liberais e advogados]</span>.</p><p>Na contabilidade, os relatórios seguem as normas do CFC e vêm com a explicação do que cada número significa. Nas perícias, o laudo descreve o método e a fonte de cada cálculo.</p><a class="pilula zap-link" href="#">Entrar em contato</a></div></div></section>
+<li>Processo judicial que exige cálculo ou laudo técnico fundamentado.</li></ul><a class="pilula metal zap-link" href="#">Falar no WhatsApp</a></div><p class="citacao">Cada entrega vem acompanhada da explicação do que os números significam para as decisões da sua empresa ou do seu processo.</p></div></section>
+<section class="servs" id="servicos"><div class="wrap"><div><h2>Como posso ajudar</h2><p class="intro">Três áreas de atuação. Selecione uma para ver o que está incluído.</p></div><div><details class="sv" open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="3.5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16h.01M12 16h.01M15.5 16h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg><span><h3>Contabilidade</h3><small>Para empresas e profissionais</small></span></summary><p>Escrituração, impostos e relatórios mensais, com orientação sobre o que fazer com os números.</p><a class="mais zap-link" href="#" data-assunto="contabilidade">Pedir proposta no WhatsApp</a></details>
+<details class="sv"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 6h14"/><path d="M5 6l-2.6 6.5a3 3 0 0 0 5.2 0zM19 6l-2.6 6.5a3 3 0 0 0 5.2 0z"/></svg><span><h3>Perícias trabalhistas</h3><small>Cálculos e laudos</small></span></summary><p>Horas extras, FGTS e verbas rescisórias em processos trabalhistas, com cálculos conferidos e detalhados.</p><a class="mais zap-link" href="#" data-assunto="uma perícia trabalhista">Pedir proposta no WhatsApp</a></details>
+<details class="sv"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v2M14 3v5h5M8 9h3M8 13h2"/><circle cx="16" cy="16" r="3"/><path d="M18.2 18.2 21 21"/></svg><span><h3>Perícias contábeis</h3><small>Processos judiciais e extrajudiciais</small></span></summary><p>Análise de documentos e registros contábeis, com um laudo que mostra como se chegou a cada valor.</p><a class="mais zap-link" href="#" data-assunto="uma perícia contábil">Pedir proposta no WhatsApp</a></details></div></div></section>
+<section class="sobre" id="sobre"><div class="wrap"><div class="foto" role="img" aria-label="Mesa de trabalho com notebook, planilhas, calculadora e caderno com a marca Flávia Balbo"></div><div><h2>Sobre a Flávia</h2><p>Contadora e perita contábil, com registro no CRC/SP <span class="falta">[nº]</span> e <span class="falta">[X anos]</span> de atuação. Atendo <span class="falta">[empresas, profissionais liberais e advogados]</span>.</p><p>Na contabilidade, os relatórios seguem as normas do CFC e vêm com a explicação do que cada número significa. Nas perícias, o laudo descreve o método e a fonte de cada cálculo.</p><a class="pilula zap-link" href="#">Falar no WhatsApp</a></div></div></section>
 <section class="como"><div class="wrap"><h2>Como funciona</h2><ol class="passos">
 <li><h3>Contato inicial</h3><p>Você descreve a demanda e eu avalio o escopo do trabalho.</p></li>
 <li><h3>Proposta</h3><p>Envio o escopo, o prazo e o valor para sua aprovação.</p></li>
 <li><h3>Execução</h3><p>O trabalho começa, com informe regular sobre o andamento.</p></li>
 </ol></div></section>
+<!-- DEPOIMENTOS: escondidos até chegarem depoimentos reais (com autorização dos clientes). Para voltar, troque os textos abaixo e remova este comentário e o fechamento no fim da seção.
 <section class="depo" id="depoimentos"><div class="wrap"><h2>Depoimentos</h2><div id="carrossel" class="carrossel"><figure class="depo-item" data-ini="MF"><blockquote><p>A Flávia transformou a forma como entendo as finanças do meu negócio. Sua atenção aos detalhes e o cuidado com meu crescimento fizeram toda a diferença.</p></blockquote><figcaption><b>Mariana Freitas</b><span>Fundadora, Estúdio Freitas</span></figcaption></figure>
 <figure class="depo-item" data-ini="RM"><blockquote><p>Três anos trabalhando com a Flávia e nunca me senti tão seguro sobre a saúde financeira da minha empresa. Precisa, proativa e dedicada.</p></blockquote><figcaption><b>Rafael Mendes</b><span>Diretor, Mendes Construtora</span></figcaption></figure></div><div class="ctrl"><button type="button" aria-label="Anterior" data-dir="-1">&larr;</button><div id="pontos"></div><button type="button" aria-label="Próximo" data-dir="1">&rarr;</button></div></div></section>
+ FIM DEPOIMENTOS -->
 <section class="faqsec" id="faq"><div class="wrap"><h2>Perguntas frequentes</h2><div class="faq">
 <details><summary>Como funciona o primeiro atendimento?</summary><p>Você entra em contato pelo WhatsApp e descreve a demanda. Avalio se posso atender e, em caso positivo, envio a proposta.</p></details>
 <details><summary>Qual a diferença entre perícia contábil e perícia trabalhista?</summary><p>A perícia contábil analisa registros e documentos para esclarecer um fato em processo. A perícia trabalhista trata dos cálculos de uma relação de trabalho, como horas extras, FGTS e verbas rescisórias.</p></details>
 <details><summary>Como é definido o valor?</summary><p>O valor depende do porte da empresa ou da complexidade do processo e é informado na proposta, antes do início do trabalho.</p></details>
 <details><summary>Como os documentos são tratados?</summary><p>Os documentos são tratados com sigilo e de acordo com a LGPD.</p></details>
 </div></div></section>
-<section class="contato" id="contato"><svg class="linhas" style="right:-120px;left:auto;top:0;width:620px;height:100%" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 420C120 330 220 470 380 360S560 200 640 250"/><path d="M-20 460C130 380 240 500 400 410S570 250 640 300"/></svg><div class="wrap"><div><h2>Vamos conversar sobre a sua demanda?</h2><p>Entre em contato pelo WhatsApp. O primeiro atendimento é sem compromisso.</p><a class="pilula metal zap-link" href="#">Falar pelo WhatsApp</a></div>
-<form id="form"><label>Nome<input name="nome" required autocomplete="name"></label><label>WhatsApp<input name="tel" type="tel" placeholder="DDD 00000-0000" autocomplete="tel"></label><label>Como posso ajudar?<textarea name="msg" required></textarea></label><button class="pilula metal" type="submit">Enviar pelo WhatsApp</button></form></div></section>
+<section class="contato" id="contato"><svg class="linhas" style="right:-120px;left:auto;top:0;width:620px;height:100%" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 420C120 330 220 470 380 360S560 200 640 250"/><path d="M-20 460C130 380 240 500 400 410S570 250 640 300"/></svg><div class="wrap"><div><h2>Vamos conversar sobre a sua demanda?</h2><p>Entre em contato pelo WhatsApp. O primeiro atendimento é sem compromisso.</p><a class="pilula metal zap-link" href="#">Falar no WhatsApp</a></div>
+<form id="form"><label>Nome<input name="nome" required autocomplete="name"></label><label>Como posso ajudar?<textarea name="msg" required placeholder="Ex.: abri um MEI e quero entender meus impostos"></textarea></label><button class="pilula metal" type="submit">Continuar no WhatsApp</button><p class="aviso" id="aviso" role="status" aria-live="polite">Sua mensagem abre pronta no WhatsApp. É só tocar em enviar por lá.</p></form></div></section>
 </main>
-<footer class="rodape-centro"><div class="wrap"><a class="marca" href="#inicio" aria-label="Flávia Balbo Contabilidade"><img src="img/logo.png" alt="" width="68" height="44"><span class="nome"><b>Flávia Balbo</b><i>Contabilidade</i></span></a><p class="tag">Contabilidade · Perícias trabalhistas · Perícias contábeis</p><p><a href="#">Instagram</a> · <a href="#">LinkedIn</a></p><p>&copy; 2026 Flávia Balbo Contabilidade · CRC/SP 123.456/O-7 · Todos os direitos reservados</p></div></footer>
-<a class="zap zap-link" href="#" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+<footer class="rodape-centro"><div class="wrap"><a class="marca" href="#inicio" aria-label="Flávia Balbo Contabilidade"><img src="img/logo.png" alt="" width="68" height="44"><span class="nome"><b>Flávia Balbo</b><i>Contabilidade</i></span></a><p class="tag">Contabilidade · Perícias trabalhistas · Perícias contábeis</p><!-- Redes sociais: coloque aqui os endereços reais do Instagram e do LinkedIn --><p>&copy; 2026 Flávia Balbo Contabilidade · CRC/SP <span class="falta">[nº]</span> · Todos os direitos reservados</p></div></footer>
+<a class="zap zap-link" href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
 <script>
 /* ===== CONTATO: troque aqui (número com 55 + DDD) ===== */
 var WHATSAPP="5511999999999";
-var MENSAGEM="Olá, Flávia! Vim pelo seu site e gostaria de conversar sobre [contabilidade / perícia].";
+var MENSAGEM="Olá, Flávia! Vim pelo seu site e gostaria de conversar.";
 function zap(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);}
-document.querySelectorAll(".zap-link").forEach(function(a){a.href=zap(MENSAGEM);a.target="_blank";a.rel="noopener";});
+document.querySelectorAll(".zap-link").forEach(function(a){var t=a.dataset.assunto?"Olá, Flávia! Vim pelo seu site e gostaria de uma proposta de "+a.dataset.assunto+".":MENSAGEM;a.href=zap(t);a.target="_blank";a.rel="noopener";});
 var form=document.getElementById("form");
 if(form){form.addEventListener("submit",function(e){e.preventDefault();var f=e.target;
- var t="Olá, Flávia! Meu nome é "+f.nome.value+"."+(f.tel.value?"\nTelefone: "+f.tel.value:"")+"\n\n"+f.msg.value;
- window.open(zap(t),"_blank","noopener");});}
+ var t="Olá, Flávia! Meu nome é "+f.nome.value.trim()+".\n\n"+f.msg.value.trim();
+ var aviso=document.getElementById("aviso");
+ var w=window.open(zap(t),"_blank");
+ if(w){w.opener=null;aviso.textContent="Abrimos o WhatsApp em outra aba com sua mensagem. Falta tocar em enviar por lá.";}
+ else{location.href=zap(t);}
+ aviso.classList.add("ok");});}
 var car=document.getElementById("carrossel");
 if(car){var itens=car.querySelectorAll(".depo-item"),i=0,pontos=document.getElementById("pontos");
  itens.forEach(function(_,n){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Depoimento "+(n+1));b.addEventListener("click",function(){ir(n);});pontos.appendChild(b);});
