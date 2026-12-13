@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-13T01:56:16.087Z",
+        "reason": "Brand manual font (PRODUCT.md: brand tokens are binding)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T01:56:16.094Z",
+        "reason": "Off-white #F7F3EF is the brand manual background"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T01:56:16.101Z",
+        "reason": "Headline is roman Playfair (brand font); only the two-word accent is italic"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T01:56:16.124Z",
+        "reason": "Hairline-divided lists: rows carry 28-34px vertical padding inside the borders"
+      }
+    ]
+  }
+}
